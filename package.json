@@ -1,0 +1,29 @@
+{
+  "name": "chatbot-ia-whatsapp",
+  "version": "0.1.0",
+  "description": "Agente de IA conversacional para WhatsApp (Cloud API + Claude)",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:public": "concurrently -n SERVIDOR,NGROK -c blue,green \"npm:dev\" \"ngrok http 3000 --log=stdout\"",
+    "chat": "tsx src/chat.ts",
+    "build": "tsc",
+    "postinstall": "npm run build",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "helmet": "^8.3.0",
+    "typescript": "^5.6.0"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.4",
+    "tsx": "^4.19.0"
+  }
+}

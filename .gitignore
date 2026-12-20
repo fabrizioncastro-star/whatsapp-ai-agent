@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+
+# Documentos de negocio (no son parte del codigo desplegable)
+*.xlsx
+*.docx
+~$*
